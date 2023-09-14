@@ -12,9 +12,11 @@ def saveJson(path ,text):
         f.write(text)
         f.close 
     return path
+
 def get(url):
     response = requests.get(url)
     return response
+
 def post(url):
     response = requests.post(url)
     return response
@@ -25,31 +27,18 @@ def get_token():
     access_token = response.json()['access_token']
     return access_token
 
-
-
-
-
-
-
-
-
-
 def getProductsId(cat_id):
-    u = urlProductList(token=get_access_token() , cat_id = str(cat_id))
+    u = url.ProductList(token=get_token() , cat_id = str(cat_id))
     print(u)
-    r = requests.get(u)
-    with open("response.json" , "w") as f:
-        f.write(r.text)
-    print(r.text)
-
+    r = get(u)
+    # saveJon("response.json" , r.text)
+    return r.json()
 
 def getProductInfo(prod_id):
-    u = urlProductInfo(token=get_access_token() , prod_id = str(prod_id))
+    u = url.ProductInfo(token=get_token() , prod_id = str(prod_id))
     print(u)
-    r = requests.get(u)
-    with open(f"product.json" , "w") as f:
-        f.write(r.text)
-    print(r.text)
+    r = get(u)
+    # saveJson("product.json" , r.text)
+    return r.json()
 
 
-print(get("https://api.banggood.com/index.php?com=document&article_id=14").text)
